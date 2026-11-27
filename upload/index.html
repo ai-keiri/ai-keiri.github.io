@@ -18,8 +18,16 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;back
 </head>
 <body>
 <div class="ld" id="ld">読み込み中…</div>
-<iframe id="app" credentialless title="書類アップロード" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbyg7xx_xkoAJWX3bkTgomf0-iHkOiukM70mb8j4sODujcyxFeJeWdWhldDVORYQppaj0Q/exec"></iframe>
+<iframe id="app" credentialless title="書類アップロード" allow="clipboard-write"></iframe>
 <script>
+(function(){
+  var base='https://script.google.com/macros/s/AKfycbyg7xx_xkoAJWX3bkTgomf0-iHkOiukM70mb8j4sODujcyxFeJeWdWhldDVORYQppaj0Q/exec';
+  var co=(new URLSearchParams(location.search).get('co')||'').toLowerCase();
+  var names={ark:'The Ark',ta:'Trust Ark',ra:'Re Ark',tsuya:'つや',at:'Ark Tech'};
+  if(!/^(ark|ta|ra|tsuya|at)$/.test(co)) co='';
+  if(co) document.title='書類アップロード｜'+names[co];
+  document.getElementById('app').src=base+(co?'?co='+co:'');
+})();
 document.getElementById('app').addEventListener('load',function(){document.getElementById('ld').classList.add('off');});
 setTimeout(function(){document.getElementById('ld').classList.add('off');},8000);
 </script>
